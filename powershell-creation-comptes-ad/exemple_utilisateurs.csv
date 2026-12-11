@@ -1,0 +1,5 @@
+Prenom;Nom;Service;Fonction;OU;Groupes
+Élodie;Le Gall;Comptabilité;Comptable;OU=Comptabilite,OU=Utilisateurs,DC=lab,DC=local;GRP-Comptabilite|GRP-Imprimante-RDC
+Jean;Exemple;Support;Technicien;OU=Support,OU=Utilisateurs,DC=lab,DC=local;GRP-Support-N2
+Marie-Hélène;D'Exemple-Fictif;Direction;Assistante de direction;OU=Direction,OU=Utilisateurs,DC=lab,DC=local;GRP-Direction
+Paul;;Support;Technicien;OU=Support,OU=Utilisateurs,DC=lab,DC=local;GRP-Support-N2

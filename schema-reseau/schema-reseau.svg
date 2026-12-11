@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="960" height="620" fill="#ffffff"/>
+  <text x="480" y="34" text-anchor="middle" font-size="20" font-weight="600" fill="#1f2937">Réseau type d'une petite entreprise (lab, adresses fictives)</text>
+
+  <!-- liens -->
+  <g stroke="#6b7280" stroke-width="2" fill="none">
+    <line x1="480" y1="98" x2="480" y2="140"/>
+    <line x1="480" y1="196" x2="480" y2="238"/>
+    <path d="M480 294 V330 H135 V372"/>
+    <path d="M480 294 V330 H365 V372"/>
+    <path d="M480 294 V330 H595 V372"/>
+    <path d="M480 294 V330 H825 V372"/>
+  </g>
+  <text x="492" y="124" font-size="12" fill="#6b7280">WAN</text>
+  <text x="492" y="222" font-size="12" fill="#6b7280">lien de transit routé</text>
+
+  <!-- Internet -->
+  <rect x="400" y="54" width="160" height="44" rx="22" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="480" y="82" text-anchor="middle" font-size="15" fill="#111827">Internet</text>
+
+  <!-- Pare-feu -->
+  <rect x="370" y="140" width="220" height="56" rx="8" fill="#fde2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="480" y="164" text-anchor="middle" font-size="15" font-weight="600" fill="#7f1d1d">Pare-feu / routeur</text>
+  <text x="480" y="184" text-anchor="middle" font-size="12" fill="#7f1d1d">NAT · filtrage des flux vers internet</text>
+
+  <!-- Switch -->
+  <rect x="350" y="238" width="260" height="56" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="480" y="262" text-anchor="middle" font-size="15" font-weight="600" fill="#1e3a8a">Switch de niveau 3</text>
+  <text x="480" y="282" text-anchor="middle" font-size="12" fill="#1e3a8a">SVI (passerelles) · ACL entre VLAN</text>
+
+  <!-- VLAN 10 -->
+  <rect x="40" y="372" width="190" height="150" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="135" y="398" text-anchor="middle" font-size="15" font-weight="600" fill="#064e3b">VLAN 10 · Postes</text>
+  <text x="135" y="420" text-anchor="middle" font-size="12" fill="#064e3b">192.168.10.0/24</text>
+  <text x="135" y="448" text-anchor="middle" font-size="12" fill="#374151">PC des salariés</text>
+  <text x="135" y="468" text-anchor="middle" font-size="12" fill="#374151">imprimantes</text>
+  <text x="135" y="496" text-anchor="middle" font-size="12" fill="#374151">GPO, lecteurs réseau</text>
+
+  <!-- VLAN 20 -->
+  <rect x="270" y="372" width="190" height="150" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="365" y="398" text-anchor="middle" font-size="15" font-weight="600" fill="#312e81">VLAN 20 · Serveurs</text>
+  <text x="365" y="420" text-anchor="middle" font-size="12" fill="#312e81">192.168.20.0/24</text>
+  <text x="365" y="448" text-anchor="middle" font-size="12" fill="#374151">AD DS + DNS (.10)</text>
+  <text x="365" y="468" text-anchor="middle" font-size="12" fill="#374151">DHCP (.11)</text>
+  <text x="365" y="496" text-anchor="middle" font-size="12" fill="#374151">serveur de fichiers (.20)</text>
+
+  <!-- VLAN 30 -->
+  <rect x="500" y="372" width="190" height="150" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="595" y="398" text-anchor="middle" font-size="15" font-weight="600" fill="#713f12">VLAN 30 · Wi-Fi interne</text>
+  <text x="595" y="420" text-anchor="middle" font-size="12" fill="#713f12">192.168.30.0/24</text>
+  <text x="595" y="448" text-anchor="middle" font-size="12" fill="#374151">borne Wi-Fi (WPA2/WPA3</text>
+  <text x="595" y="468" text-anchor="middle" font-size="12" fill="#374151">Entreprise)</text>
+  <text x="595" y="496" text-anchor="middle" font-size="12" fill="#374151">portables de l'entreprise</text>
+
+  <!-- VLAN 40 -->
+  <rect x="730" y="372" width="190" height="150" rx="8" fill="#f5f5f4" stroke="#78716c" stroke-width="1.5"/>
+  <text x="825" y="398" text-anchor="middle" font-size="15" font-weight="600" fill="#292524">VLAN 40 · Wi-Fi invités</text>
+  <text x="825" y="420" text-anchor="middle" font-size="12" fill="#292524">192.168.40.0/24</text>
+  <text x="825" y="448" text-anchor="middle" font-size="12" fill="#374151">visiteurs</text>
+  <text x="825" y="468" text-anchor="middle" font-size="12" fill="#374151">internet seulement</text>
+  <text x="825" y="496" text-anchor="middle" font-size="12" fill="#b91c1c">aucun accès interne</text>
+
+  <text x="480" y="568" text-anchor="middle" font-size="13" fill="#4b5563">Le DHCP (VLAN 20) sert les autres VLAN grâce au relais DHCP (ip helper-address) configuré sur les SVI.</text>
+  <text x="480" y="590" text-anchor="middle" font-size="13" fill="#4b5563">Les règles de filtrage (ACL) sont détaillées dans le README.</text>
+</svg>
