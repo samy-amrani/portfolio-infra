@@ -12,11 +12,17 @@
       2. vérifie les champs obligatoires ;
       3. produit un PV en HTML (imprimable en PDF depuis le navigateur),
          avec une zone de signature pour le technicien et pour l'utilisateur ;
-      4. ajoute une ligne dans un journal CSV pour garder une trace.
+      4. ajoute une ligne par équipement dans un journal CSV pour garder une trace
+         (si le journal ne peut pas être écrit, le PV est supprimé pour rester cohérent).
 
 .EXAMPLE
     .\New-PVRemiseMateriel.ps1 -Utilisateur "Jean Exemple" -Service "Comptabilité" `
         -CsvMateriel .\exemple_materiel.csv -Technicien "Technicien Demo"
+
+.EXAMPLE
+    .\New-PVRemiseMateriel.ps1 -Utilisateur "Jean Exemple" -Service "Comptabilité" `
+        -CsvMateriel .\exemple_materiel.csv -Technicien "Technicien Demo" `
+        -Reserves "Rayure sur le capot du portable"
 #>
 [CmdletBinding()]
 param(
@@ -24,6 +30,7 @@ param(
     [Parameter(Mandatory)] [string] $Service,
     [Parameter(Mandatory)] [string] $CsvMateriel,
     [Parameter(Mandatory)] [string] $Technicien,
+    [string] $Reserves = '',
     [string] $DossierSortie = (Join-Path $PSScriptRoot 'PV'),
     [string] $Journal = (Join-Path $PSScriptRoot 'journal_remises.csv')
 )
@@ -46,8 +53,9 @@ foreach ($ligne in $materiel) {
 
 # 2. Construction du PV
 $date      = Get-Date
-$numeroPV  = 'PV-{0:yyyyMMdd-HHmmss}' -f $date
+$numeroPV  = 'PV-{0:yyyyMMdd-HHmmss-fff}' -f $date
 $enc       = { param($t) [System.Net.WebUtility]::HtmlEncode([string]$t) }
+$texteReserves = if ([string]::IsNullOrWhiteSpace($Reserves)) { 'Aucune' } else { $Reserves }
 
 $lignesHtml = ($materiel | ForEach-Object {
     "<tr><td>$(& $enc $_.Type)</td><td>$(& $enc $_.Modele)</td><td>$(& $enc $_.NumeroSerie)</td><td>$(& $enc $_.Etat)</td></tr>"
@@ -72,8 +80,9 @@ $html = @"
 <table><tr><th>Type</th><th>Modèle</th><th>N° de série</th><th>État</th></tr>
 $lignesHtml
 </table>
-<p>L'utilisateur reconnaît avoir reçu le matériel ci-dessus en bon état de fonctionnement
-et s'engage à le restituer à la fin de sa mission.</p>
+<p><b>Réserves :</b> $(& $enc $texteReserves)</p>
+<p>L'utilisateur reconnaît avoir reçu le matériel ci-dessus, dans l'état indiqué et sous les
+réserves éventuelles mentionnées, et s'engage à le restituer à la fin de sa mission.</p>
 <div class="sign"><div>Signature du technicien</div><div>Signature de l'utilisateur</div></div>
 </body></html>
 "@
@@ -81,10 +90,11 @@ et s'engage à le restituer à la fin de sa mission.</p>
 # 3. Écriture du PV
 New-Item -ItemType Directory -Path $DossierSortie -Force | Out-Null
 $fichier = Join-Path $DossierSortie "$numeroPV.html"
+if (Test-Path $fichier) { throw "Le PV $fichier existe déjà : relancez le script." }
 Set-Content -Path $fichier -Value $html -Encoding UTF8
 
-# 4. Journal des remises
-$materiel | ForEach-Object {
+# 4. Journal des remises (si l'écriture échoue, on supprime le PV pour rester cohérent)
+$lignesJournal = $materiel | ForEach-Object {
     [pscustomobject]@{
         NumeroPV    = $numeroPV
         Date        = $date.ToString('yyyy-MM-dd HH:mm')
@@ -93,7 +103,15 @@ $materiel | ForEach-Object {
         Type        = $_.Type
         NumeroSerie = $_.NumeroSerie
         Technicien  = $Technicien
+        Reserves    = $texteReserves
     }
-} | Export-Csv -Path $Journal -Delimiter ';' -NoTypeInformation -Append -Encoding UTF8
+}
+try {
+    $lignesJournal | Export-Csv -Path $Journal -Delimiter ';' -NoTypeInformation -Append -Encoding UTF8
+}
+catch {
+    Remove-Item -Path $fichier -ErrorAction SilentlyContinue
+    throw "Journal impossible à écrire ($Journal) : PV annulé. Détail : $($_.Exception.Message)"
+}
 
 Write-Host "PV créé : $fichier" -ForegroundColor Green

@@ -26,7 +26,7 @@ Identifiant          Nom                           Statut                 Detail
 -----------          ---                           ------                 ------
 elodie.legall        Élodie Le Gall                Créé                   Groupes : GRP-Comptabilite, GRP-Imprimante-RDC
 jean.exemple         Jean Exemple                  Existe déjà
-marie-helene.dexempl Marie-Hélène D'Exemple-Fictif Créé, groupe en erreur À vérifier : GRP-Direction (…)
+marie-helene.dexempl Marie-Hélène D'Exemple-Fictif Erreur                 Introuvable dans l'AD : groupe GRP-Direction. Compte non créé.
                      Paul                          Erreur                 Champ manquant : Nom
 ```
 
@@ -35,11 +35,12 @@ marie-helene.dexempl Marie-Hélène D'Exemple-Fictif Créé, groupe en erreur À
 - Mot de passe **aléatoire** (générateur cryptographique), changement obligatoire à la première connexion. Aucun mot de passe n'est affiché ni écrit dans un fichier.
 - Les droits sont donnés par des **groupes** (indiqués dans le CSV), pas directement sur l'utilisateur.
 - Si l'identifiant ou l'UPN existe déjà, le compte n'est pas créé : un doublon se traite à la main.
+- L'OU et les groupes sont vérifiés **avant** la création : si l'un manque, le compte n'est pas créé (pas de compte à moitié configuré).
 - Mode simulation avec `-WhatIf` avant toute création.
 
 ## Ce que montre ce script
 - `SupportsShouldProcess` (`-WhatIf` / `-Confirm`)
-- Module ActiveDirectory : `Get-ADUser`, `New-ADUser`, `Add-ADGroupMember`
+- Module ActiveDirectory : `Get-ADUser`, `Get-ADOrganizationalUnit`, `Get-ADGroup`, `New-ADUser`, `Add-ADGroupMember`
 - Nettoyage de texte (accents, caractères spéciaux, limite de 20 caractères du `sAMAccountName`)
 - Gestion d'erreurs ligne par ligne : une ligne en erreur (champ manquant, AD injoignable, groupe introuvable) ne bloque pas les autres
 - Rapport CSV (`Export-Csv`)

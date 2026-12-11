@@ -10,6 +10,7 @@
       1. vérifie les champs obligatoires (Prenom, Nom, OU) ;
       2. construit l'identifiant prenom.nom (minuscules, sans accents, 20 caractères max) ;
       3. ignore le compte si l'identifiant ou l'UPN existe déjà (à traiter à la main) ;
+         vérifie que l'OU et les groupes existent avant de créer quoi que ce soit ;
       4. crée le compte DÉSACTIVÉ, avec un mot de passe aléatoire et le changement
          obligatoire à la première connexion (le technicien l'active le jour de l'arrivée) ;
       5. ajoute le compte à ses groupes ;
@@ -56,6 +57,22 @@ function New-MotDePasseAleatoire {
     return (ConvertTo-SecureString $texte -AsPlainText -Force)
 }
 
+$cacheAD = @{}
+function Test-ObjetAD {
+    # Vérifie qu'une OU ou un groupe existe (résultat gardé en mémoire)
+    param([ValidateSet('OU', 'Groupe')] [string] $Type, [string] $Identite)
+    $cle = "$Type|$Identite"
+    if (-not $cacheAD.ContainsKey($cle)) {
+        try {
+            if ($Type -eq 'OU') { $null = Get-ADOrganizationalUnit -Identity $Identite }
+            else { $null = Get-ADGroup -Identity $Identite }
+            $cacheAD[$cle] = $true
+        }
+        catch { $cacheAD[$cle] = $false }
+    }
+    return $cacheAD[$cle]
+}
+
 function New-Resultat {
     param($Identifiant, $NomComplet, $Statut, $Detail = '')
     [pscustomobject]@{
@@ -99,6 +116,18 @@ $resultats = foreach ($ligne in $lignes) {
         continue
     }
 
+    # Vérifier l'OU et les groupes AVANT de créer le compte (pas de compte à moitié configuré)
+    $groupes = @($ligne.Groupes -split '\|' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+    $introuvables = @()
+    if (-not (Test-ObjetAD 'OU' $ligne.OU)) { $introuvables += "OU $($ligne.OU)" }
+    foreach ($groupe in $groupes) {
+        if (-not (Test-ObjetAD 'Groupe' $groupe)) { $introuvables += "groupe $groupe" }
+    }
+    if ($introuvables) {
+        New-Resultat $sam $nomComplet 'Erreur' "Introuvable dans l'AD : $($introuvables -join ', '). Compte non créé."
+        continue
+    }
+
     $parametres = @{
         Name                  = $nomComplet
         GivenName             = $ligne.Prenom
@@ -117,7 +146,6 @@ $resultats = foreach ($ligne in $lignes) {
     try {
         if ($PSCmdlet.ShouldProcess("$sam ($($ligne.OU))", 'Créer le compte AD')) {
             New-ADUser @parametres
-            $groupes = $ligne.Groupes -split '\|' | ForEach-Object { $_.Trim() } | Where-Object { $_ }
             $erreursGroupes = foreach ($groupe in $groupes) {
                 try { Add-ADGroupMember -Identity $groupe -Members $sam }
                 catch { "$groupe ($($_.Exception.Message))" }

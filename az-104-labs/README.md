@@ -7,7 +7,7 @@ Exercices pratiques réalisés pendant ma préparation à la certification Micro
 |---|----------|------------|--------|
 | 1 | Utilisateurs, groupes et rôles (RBAC) dans Entra ID | Identités et accès | à faire |
 | 2 | Réseau virtuel + VM Windows Server + règles NSG | Réseau et calcul | à faire |
-| 3 | Compte de stockage + sauvegarde | Stockage et sauvegarde | à faire |
+| 3 | Compte de stockage privé, accès SAS, suppression réversible | Stockage et protection des données | à faire |
 | 4 | Création d'une ressource par script (PowerShell / Azure CLI) | Automatisation | à faire |
 
 Pour chaque exercice, un dossier avec : ce que j'ai fait, une capture d'écran, et ce que j'ai appris.

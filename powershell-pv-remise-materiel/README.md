@@ -9,10 +9,12 @@ Génère un procès-verbal de remise de matériel informatique (HTML imprimable 
 .\New-PVRemiseMateriel.ps1 -Utilisateur "Jean Exemple" -Service "Comptabilité" `
     -CsvMateriel .\exemple_materiel.csv -Technicien "Technicien Demo"
 ```
-Résultat : `PV\PV-AAAAMMJJ-HHMMSS.html` et une ligne par équipement dans `journal_remises.csv`.
+Option : `-Reserves "Rayure sur le capot"` pour noter un défaut constaté à la remise (sinon « Aucune »).
+
+Résultat : `PV\PV-AAAAMMJJ-HHMMSS-mmm.html` et une ligne par équipement dans `journal_remises.csv`. Si le journal ne peut pas être écrit, le PV est supprimé et le script s'arrête avec un message clair.
 
 ## Ce que montre ce script
 - Paramètres obligatoires et contrôle des données d'entrée
 - Lecture / écriture CSV (`Import-Csv`, `Export-Csv`)
 - Génération d'un document HTML (avec échappement des caractères)
-- Gestion d'erreurs (`$ErrorActionPreference = 'Stop'`, `throw`)
+- Gestion d'erreurs (`$ErrorActionPreference = 'Stop'`, `try` / `catch`, `throw`) et annulation du PV si le journal échoue
