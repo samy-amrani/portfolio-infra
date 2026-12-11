@@ -9,9 +9,11 @@
 Technicien informatique N2, je recherche une **alternance en administration systèmes, réseaux et cloud** à partir de **septembre 2027** (Licence pro Cybersécurité et DevOps, Université d'Évry Paris-Saclay, Île-de-France).
 
 ## En bref
-- **2 ans de support N1/N2** chez des clients grands comptes, dont un d'environ 950 collaborateurs
-- **Administration au quotidien :** Active Directory, GPO, Entra ID, Microsoft 365 ; environ 90 incidents N2 par mois en autonomie
-- **Plus de 300 postes** Windows 10/11 déployés ; classé n°1 de mon équipe de support pendant 5 mois
+- **Technicien N1/N2 depuis décembre 2024** chez des clients grands comptes, dont un d'environ 950 collaborateurs
+- **En poste, je gère notamment** les comptes et groupes Active Directory, les GPO, Entra ID et Microsoft 365 ; environ 90 incidents N2 par mois en autonomie
+- **Plus de 300 postes** Windows 10/11 déployés chez mon client actuel ; classé n°1 de mon équipe de support pendant 5 mois
+
+Les projets ci-dessous sont des réalisations personnelles et des labs de formation : leur statut indique ce qui est terminé.
 
 ## Projets
 
@@ -36,14 +38,14 @@ Technicien informatique N2, je recherche une **alternance en administration syst
 
 ## Compétences
 
-| Domaine | Outils |
-|---------|--------|
-| Identités | Active Directory, GPO, Entra ID, Microsoft 365, Intune |
-| Systèmes | Windows Server, Windows 10/11, Linux Debian, macOS |
-| Réseau | TCP/IP, DNS, DHCP, VPN, VLAN, Wi-Fi, VoIP |
-| Cloud et virtualisation | Azure (AZ-104 en préparation), VMware ESXi, Hyper-V, Citrix |
-| Automatisation | PowerShell, Bash |
-| Supervision et ITSM | Zabbix, Nagios, ServiceNow, GLPI, ITIL |
+| Domaine | En poste | Stage, BTS ou lab |
+|---------|----------|-------------------|
+| Identités | Active Directory, GPO, Entra ID, Microsoft 365, Intune (opérations courantes) | Installation d'un domaine AD (BTS, lab en cours) |
+| Systèmes | Windows 10/11, Windows Server, macOS, iOS | Linux Debian |
+| Réseau | TCP/IP, DNS, DHCP, VPN, Wi-Fi, LAN/WAN, VoIP | VLAN, SVI, pare-feu, Cisco/SNMP |
+| Cloud et virtualisation | Azure, Citrix (support N2) | AZ-104 en préparation, VMware ESXi, Hyper-V |
+| Automatisation | PowerShell | Bash |
+| Supervision et ITSM | Zabbix (ponctuel), ServiceNow, ITIL | Nagios, Cacti, OpenNMS, GLPI |
 
 ## Contact
 [LinkedIn](https://www.linkedin.com/in/samy-amrani)
