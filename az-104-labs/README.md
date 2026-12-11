@@ -1,0 +1,13 @@
+# Exercices AZ-104 (formation)
+
+Exercices pratiques réalisés pendant ma préparation à la certification Microsoft Azure Administrator (AZ-104).
+**Ce sont des exercices de formation**, faits sur un abonnement Azure personnel, pas une expérience en entreprise.
+
+| # | Exercice | Compétence | Statut |
+|---|----------|------------|--------|
+| 1 | Utilisateurs, groupes et rôles (RBAC) dans Entra ID | Identités et accès | à faire |
+| 2 | Réseau virtuel + VM Windows Server + règles NSG | Réseau et calcul | à faire |
+| 3 | Compte de stockage + sauvegarde | Stockage et sauvegarde | à faire |
+| 4 | Création d'une ressource par script (PowerShell / Azure CLI) | Automatisation | à faire |
+
+Pour chaque exercice, un dossier avec : ce que j'ai fait, une capture d'écran, et ce que j'ai appris.
