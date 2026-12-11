@@ -1,6 +1,6 @@
 # Procédure N2 : poste Windows sans accès réseau
 
-**Objectif :** trouver en moins de 15 minutes pourquoi un poste n'a plus accès au réseau ou à internet, et le réparer ou escalader avec un ticket complet.
+**Objectif :** trouver vite et avec méthode pourquoi un poste n'a plus accès au réseau interne ou à internet, puis le réparer ou escalader avec un ticket complet.
 **Niveau :** N2 · **Outils :** invite de commandes, prise en main à distance si possible.
 
 ## 1. Qualifier (2 min)
@@ -28,8 +28,10 @@ ipconfig /all
 ping <passerelle>
 ping 8.8.8.8
 ```
-- La passerelle ne répond pas : problème local (câble, port, VLAN, pare-feu du poste).
-- La passerelle répond mais pas 8.8.8.8 : problème après le réseau local (proxy, pare-feu, lien internet) : escalader N3 réseau.
+- Le ping est un indice, pas une preuve : certains réseaux bloquent ICMP. Confirmer toujours avec un vrai service (ouvrir un site, un partage, une application).
+- La passerelle ne répond pas : piste locale (câble, port, VLAN, pare-feu du poste).
+- La passerelle répond mais pas l'extérieur, et aucun site ne s'ouvre : piste après le réseau local (proxy, pare-feu, lien internet) : escalader N3 réseau.
+- Internet marche mais pas les services internes (partages, intranet) : tester le nom et le port du service, par exemple `Test-NetConnection srv-fichiers -Port 445` en PowerShell.
 
 ## 5. DNS
 ```cmd

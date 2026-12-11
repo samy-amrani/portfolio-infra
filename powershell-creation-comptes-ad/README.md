@@ -2,7 +2,7 @@
 
 Crée en une fois les comptes AD des nouveaux arrivants à partir d'un fichier CSV, les range dans la bonne OU et les ajoute à leurs groupes. Un rapport CSV indique, pour chaque ligne, si le compte a été créé, s'il existait déjà ou s'il y a eu une erreur.
 
-**Contexte :** script écrit pour mon lab Active Directory (domaine de test `lab.local`). Toutes les données sont fictives.
+**Contexte :** prototype écrit pour mon lab Active Directory (domaine de test `lab.local`). Toutes les données sont fictives. Testé pour l'instant avec des fonctions AD simulées : la validation sur un vrai domaine se fera dans le [lab AD](../lab-active-directory/).
 
 ## Utilisation
 ```powershell
@@ -33,12 +33,13 @@ marie-helene.dexempl Marie-Hélène D'Exemple-Fictif Créé, groupe en erreur À
 ## Choix de sécurité
 - Les comptes sont créés **désactivés** : le technicien les active le jour de l'arrivée.
 - Mot de passe **aléatoire** (générateur cryptographique), changement obligatoire à la première connexion. Aucun mot de passe n'est affiché ni écrit dans un fichier.
-- Les droits passent par des **groupes**, jamais directement sur l'utilisateur.
+- Les droits sont donnés par des **groupes** (indiqués dans le CSV), pas directement sur l'utilisateur.
+- Si l'identifiant ou l'UPN existe déjà, le compte n'est pas créé : un doublon se traite à la main.
 - Mode simulation avec `-WhatIf` avant toute création.
 
 ## Ce que montre ce script
 - `SupportsShouldProcess` (`-WhatIf` / `-Confirm`)
 - Module ActiveDirectory : `Get-ADUser`, `New-ADUser`, `Add-ADGroupMember`
 - Nettoyage de texte (accents, caractères spéciaux, limite de 20 caractères du `sAMAccountName`)
-- Gestion d'erreurs ligne par ligne : une ligne en erreur ne bloque pas les autres
+- Gestion d'erreurs ligne par ligne : une ligne en erreur (champ manquant, AD injoignable, groupe introuvable) ne bloque pas les autres
 - Rapport CSV (`Export-Csv`)

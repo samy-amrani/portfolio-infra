@@ -3,12 +3,13 @@
     Crée des comptes Active Directory à partir d'un fichier CSV.
 
 .DESCRIPTION
-    Script de portfolio, écrit pour un domaine de test. Toutes les données sont fictives.
+    Prototype de portfolio, écrit pour un domaine de test. Toutes les données sont fictives.
+    Il n'a pas encore été validé sur un vrai domaine : à tester d'abord dans un lab.
 
     Pour chaque ligne du CSV, le script :
       1. vérifie les champs obligatoires (Prenom, Nom, OU) ;
       2. construit l'identifiant prenom.nom (minuscules, sans accents, 20 caractères max) ;
-      3. ignore le compte s'il existe déjà ;
+      3. ignore le compte si l'identifiant ou l'UPN existe déjà (à traiter à la main) ;
       4. crée le compte DÉSACTIVÉ, avec un mot de passe aléatoire et le changement
          obligatoire à la première connexion (le technicien l'active le jour de l'arrivée) ;
       5. ajoute le compte à ses groupes ;
@@ -85,8 +86,16 @@ $resultats = foreach ($ligne in $lignes) {
     $identifiant = ConvertTo-Identifiant $ligne.Prenom $ligne.Nom
     $sam = if ($identifiant.Length -gt 20) { $identifiant.Substring(0, 20) } else { $identifiant }
 
-    if (Get-ADUser -Filter "SamAccountName -eq '$sam'") {
-        New-Resultat $sam $nomComplet 'Existe déjà'
+    $upn = "$identifiant@$Domaine"
+    try {
+        $existant = Get-ADUser -Filter "SamAccountName -eq '$sam' -or UserPrincipalName -eq '$upn'"
+    }
+    catch {
+        New-Resultat $sam $nomComplet 'Erreur' "Lecture AD impossible : $($_.Exception.Message)"
+        continue
+    }
+    if ($existant) {
+        New-Resultat $sam $nomComplet 'Existe déjà' 'Identifiant ou UPN déjà utilisé : à vérifier à la main'
         continue
     }
 
@@ -96,7 +105,7 @@ $resultats = foreach ($ligne in $lignes) {
         Surname               = $ligne.Nom
         DisplayName           = $nomComplet
         SamAccountName        = $sam
-        UserPrincipalName     = "$identifiant@$Domaine"
+        UserPrincipalName     = $upn
         Department            = $ligne.Service
         Title                 = $ligne.Fonction
         Path                  = $ligne.OU
