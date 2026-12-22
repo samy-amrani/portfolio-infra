@@ -2,7 +2,7 @@
 
 Crée en une fois les comptes AD des nouveaux arrivants à partir d'un fichier CSV, les range dans la bonne OU et les ajoute à leurs groupes. Un rapport CSV indique, pour chaque ligne, si le compte a été créé, s'il existait déjà ou s'il y a eu une erreur.
 
-**Contexte :** prototype écrit pour mon lab Active Directory (domaine de test `lab.local`). Toutes les données sont fictives. Testé pour l'instant avec des fonctions AD simulées : la validation sur un vrai domaine se fera dans le [lab AD](../lab-active-directory/).
+**Contexte :** prototype écrit pour mon lab Active Directory (domaine de test `lab.local`). Toutes les données sont fictives. Testé pour l'instant avec des fonctions AD simulées ([tests automatiques](../tests/)) : la validation sur un vrai domaine se fera dans le [lab AD](../lab-active-directory/).
 
 ## Utilisation
 ```powershell

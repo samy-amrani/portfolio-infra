@@ -1,0 +1,7 @@
+# Fichiers produits par les scripts
+PV/
+journal_remises.csv
+rapport_*.csv
+resultats-tests.xml
+az-104-labs/*.json
+.DS_Store

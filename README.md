@@ -1,5 +1,6 @@
 # Samy Amrani · Portfolio infra / cloud
 
+[![Tests](https://github.com/samy-amrani/portfolio-infra/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/samy-amrani/portfolio-infra/actions/workflows/tests.yml)
 ![Recherche](https://img.shields.io/badge/recherche-alternance%20sept.%202027-2563eb)
 ![Formation](https://img.shields.io/badge/LP-Cybers%C3%A9curit%C3%A9%20et%20DevOps-059669)
 ![Rythme](https://img.shields.io/badge/rythme-1%20semaine%20%2F%201%20semaine-6b7280)
@@ -20,11 +21,12 @@ Les projets ci-dessous sont des réalisations personnelles, avec des données fi
 | Projet | Ce que ça montre | Statut |
 |--------|------------------|--------|
 | [PV de remise de matériel](powershell-pv-remise-materiel/) | Script PowerShell : CSV → PV HTML + journal (version de démo, données fictives) | ✅ terminé |
-| [Création de comptes AD depuis un CSV](powershell-creation-comptes-ad/) | Script PowerShell : comptes désactivés par défaut, mot de passe aléatoire, `-WhatIf`, rapport | 🧪 écrit, à tester dans le lab AD |
+| [Création de comptes AD depuis un CSV](powershell-creation-comptes-ad/) | Script PowerShell : comptes désactivés par défaut, mot de passe aléatoire, `-WhatIf`, rapport | 🧪 testé avec un AD simulé, à valider dans le lab AD |
 | [Schéma réseau d'une petite entreprise](schema-reseau/) | VLAN, SVI, ACL, Wi-Fi interne et invités, plan d'adressage | ✅ terminé |
-| [Fiche de procédure N2](procedures/) | Diagnostic d'un poste sans réseau, étape par étape | ✅ terminé |
-| [Lab Active Directory](lab-active-directory/) | Domaine de test, OU, groupes, partages, GPO | 📋 prévu, plan rédigé |
-| [Exercices Azure AZ-104](az-104-labs/) | RBAC, réseau virtuel et NSG, stockage, script Azure | 📋 prévu, plan rédigé |
+| [Fiches de procédure N2](procedures/) | Poste sans réseau, compte AD verrouillé, partage inaccessible | ✅ terminé |
+| [Tests automatiques](tests/) | À chaque modification, GitHub Actions teste les scripts sous Windows PowerShell 5.1 et PowerShell 7 et compile le modèle Bicep | ✅ terminé |
+| [Lab Active Directory](lab-active-directory/) | Domaine de test, OU, groupes, partages, GPO | 📋 prévu, scripts prêts |
+| [Exercices Azure AZ-104](az-104-labs/) | RBAC, réseau virtuel et NSG, stockage, PowerShell, Infrastructure as Code (Bicep) | 📋 prévu, scripts prêts |
 
 ## Parcours
 

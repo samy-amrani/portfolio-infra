@@ -1,0 +1,45 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  powershell:
+    name: Scripts (${{ matrix.version }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: Windows PowerShell 5.1
+            exe: powershell
+          - version: PowerShell 7
+            exe: pwsh
+    steps:
+      - uses: actions/checkout@v5
+      - name: Installer les modules AD et GPO (sans domaine)
+        shell: powershell
+        run: Install-WindowsFeature RSAT-AD-PowerShell, RSAT-DNS-Server, GPMC | Format-Table Success, FeatureResult
+      - name: Lancer les tests
+        shell: cmd
+        run: ${{ matrix.exe }} -NoProfile -ExecutionPolicy Bypass -File tests/Lancer-Tests.ps1
+
+  bicep:
+    name: Modèle Bicep
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Vérifier et compiler
+        run: |
+          az bicep install
+          az bicep lint --file az-104-labs/environnement.bicep
+          az bicep build --file az-104-labs/environnement.bicep --stdout > /dev/null
