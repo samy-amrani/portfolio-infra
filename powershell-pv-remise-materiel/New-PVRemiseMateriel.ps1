@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Génère un PV (procès-verbal) de remise de matériel informatique.
 

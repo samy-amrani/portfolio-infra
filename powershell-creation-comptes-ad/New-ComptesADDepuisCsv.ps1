@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Crée des comptes Active Directory à partir d'un fichier CSV.
 

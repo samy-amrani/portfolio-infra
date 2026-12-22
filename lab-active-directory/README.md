@@ -12,7 +12,7 @@ Monter un petit domaine de test de A à Z, puis l'administrer comme en entrepris
 | 5 | GPO : lecteur réseau, fond d'écran, verrouillage de session après 10 min | Stratégies de groupe | à faire |
 | 6 | Vérification avec `gpresult /r` et dépannage d'une GPO volontairement mal liée | Diagnostic | à faire |
 
-Pour chaque étape : ce que j'ai fait, une capture d'écran, et ce que j'ai appris.
+Pour chaque étape terminée, j'ajouterai : ce que j'ai fait, une capture d'écran, et ce que j'ai appris.
 
 ## Arborescence prévue
 ```

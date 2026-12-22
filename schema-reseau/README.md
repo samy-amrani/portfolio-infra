@@ -24,6 +24,8 @@ Principe : **tout est interdit par défaut**, on autorise seulement le nécessai
 | SVI des VLAN 10, 30, 40 | DHCP (.11) | UDP 67/68 (relais DHCP) | Attribution des adresses |
 | Borne Wi-Fi | NPS (.10) | RADIUS UDP 1812/1813 | Authentification Wi-Fi interne |
 | VLAN 10 et 30 | Internet | HTTP 80, HTTPS 443 (via le DNS interne) | Navigation |
+| Contrôleur de domaine (.10) | Internet | DNS TCP/UDP 53, NTP UDP 123 | Résolution des noms externes et heure de référence |
+| VLAN 20 (serveurs) | Internet | HTTPS 443, HTTP 80 vers les sites de mise à jour | Mises à jour |
 | VLAN 40 (invités) | Internet | HTTP 80, HTTPS 443, DNS vers un serveur public | Visiteurs |
 | VLAN 40 (invités) | VLAN 10, 20, 30 | **Rien** | Isoler les appareils inconnus |
 | Internet | Réseau interne | **Rien** (sauf réponses aux connexions sortantes) | Aucune exposition directe |

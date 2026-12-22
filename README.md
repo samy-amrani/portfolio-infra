@@ -11,9 +11,9 @@ Technicien informatique N2, je recherche une **alternance en administration syst
 ## En bref
 - **Technicien N1/N2 depuis décembre 2024** chez des clients grands comptes, dont un d'environ 950 collaborateurs
 - **En poste, je gère notamment** les comptes et groupes Active Directory, les GPO, Entra ID et Microsoft 365 ; environ 90 incidents N2 par mois en autonomie
-- **Plus de 300 postes** Windows 10/11 déployés chez mon client actuel ; classé n°1 de mon équipe de support pendant 5 mois
+- **Plus de 300 postes** Windows 10/11 déployés chez mon client actuel ; classé n°1 de l'équipe de support chaque mois de mars à juillet 2025, chez mon client précédent
 
-Les projets ci-dessous sont des réalisations personnelles et des labs de formation : leur statut indique ce qui est terminé.
+Les projets ci-dessous sont des réalisations personnelles, avec des données fictives. Les labs sont des exercices de formation : leur statut indique ce qui est fait et ce qui est prévu.
 
 ## Projets
 
@@ -23,24 +23,24 @@ Les projets ci-dessous sont des réalisations personnelles et des labs de format
 | [Création de comptes AD depuis un CSV](powershell-creation-comptes-ad/) | Script PowerShell : comptes désactivés par défaut, mot de passe aléatoire, `-WhatIf`, rapport | 🧪 écrit, à tester dans le lab AD |
 | [Schéma réseau d'une petite entreprise](schema-reseau/) | VLAN, SVI, ACL, Wi-Fi interne et invités, plan d'adressage | ✅ terminé |
 | [Fiche de procédure N2](procedures/) | Diagnostic d'un poste sans réseau, étape par étape | ✅ terminé |
-| [Lab Active Directory](lab-active-directory/) | Domaine de test, OU, groupes, partages, GPO | 🛠️ en cours |
-| [Exercices Azure AZ-104](az-104-labs/) | RBAC, réseau virtuel et NSG, stockage, script Azure | 🛠️ en cours |
+| [Lab Active Directory](lab-active-directory/) | Domaine de test, OU, groupes, partages, GPO | 📋 prévu, plan rédigé |
+| [Exercices Azure AZ-104](az-104-labs/) | RBAC, réseau virtuel et NSG, stockage, script Azure | 📋 prévu, plan rédigé |
 
 ## Parcours
 
 | Période | Poste / formation |
 |---------|-------------------|
-| Sept. 2027 → | Licence pro Cybersécurité et DevOps (CyDOps), Université d'Évry Paris-Saclay, en alternance |
+| Sept. 2027 → | Licence pro Cybersécurité et DevOps (CyDOps), Université d'Évry Paris-Saclay : admission validée, sous réserve d'un contrat d'alternance |
 | Déc. 2025 → aujourd'hui | Technicien informatique N2, support VIP et de proximité (environ 950 collaborateurs, 2 sites) |
 | Déc. 2024 – déc. 2025 | Technicien support N1/N2, client grand compte de l'assurance |
-| Déc. 2023 – févr. 2024 | Stage systèmes et infrastructures : supervision (Nagios, Cacti, OpenNMS, SNMP Cisco) |
+| Déc. 2023 – févr. 2024 | Stage systèmes et infrastructures : participation à la supervision (Nagios, Cacti, OpenNMS, SNMP Cisco) |
 | 2022 – 2024 | BTS SIO option SISR (réseaux) |
 
 ## Compétences
 
 | Domaine | En poste | Stage, BTS ou lab |
 |---------|----------|-------------------|
-| Identités | Active Directory, GPO, Entra ID, Microsoft 365, Intune (opérations courantes) | Installation d'un domaine AD (BTS, lab en cours) |
+| Identités | Active Directory, GPO, Entra ID, Microsoft 365, Intune (opérations courantes) | Installation d'un domaine AD (BTS) |
 | Systèmes | Windows 10/11, Windows Server, macOS, iOS | Linux Debian |
 | Réseau | TCP/IP, DNS, DHCP, VPN, Wi-Fi, LAN/WAN, VoIP | VLAN, SVI, pare-feu, Cisco/SNMP |
 | Cloud et virtualisation | Azure, Citrix (support N2) | AZ-104 en préparation, VMware ESXi, Hyper-V |
