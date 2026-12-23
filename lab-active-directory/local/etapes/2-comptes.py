@@ -56,7 +56,7 @@ def traiter(ligne):
     return sam, f"Créé, désactivé ({', '.join(groupes)})"
 
 
-with open("/donnees/utilisateurs.csv", encoding="utf-8-sig", newline="") as fichier:
+with open("/donnees/exemple_utilisateurs.csv", encoding="utf-8-sig", newline="") as fichier:
     for ligne in csv.DictReader(fichier, delimiter=";"):
         try:
             sam, statut = traiter(ligne)

@@ -18,7 +18,7 @@ services:
       - dc01-config:/etc/samba
       - dc01-annuaire:/var/lib/samba
       - ./etapes:/lab:ro
-      - ../../powershell-creation-comptes-ad/exemple_utilisateurs.csv:/donnees/utilisateurs.csv:ro
+      - ../../powershell-creation-comptes-ad:/donnees:ro
     healthcheck:
       test: ["CMD", "host", "-t", "SRV", "_ldap._tcp.lab.local", "127.0.0.1"]
       interval: 5s
