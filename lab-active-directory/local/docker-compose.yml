@@ -1,0 +1,55 @@
+# Lab Active Directory local : un contrôleur de domaine et un serveur membre.
+# Aucun port n'est ouvert vers l'extérieur : tout se passe dans le réseau du lab.
+name: lab-ad
+
+x-commun: &commun
+  environment:
+    MDP_ADMIN: ${MDP_ADMIN:-Domaine.Lab2027}   # mot de passe de démo, pour ce lab seulement
+  cap_add: [SYS_ADMIN]                         # Samba enregistre les droits Windows dans les attributs des fichiers
+
+services:
+  dc01:
+    <<: *commun
+    build: dc01
+    hostname: dc01
+    networks:
+      lab: { ipv4_address: 10.30.1.4 }
+    volumes:
+      - dc01-config:/etc/samba
+      - dc01-annuaire:/var/lib/samba
+      - ./etapes:/lab:ro
+      - ../../powershell-creation-comptes-ad/exemple_utilisateurs.csv:/donnees/utilisateurs.csv:ro
+    healthcheck:
+      test: ["CMD", "host", "-t", "SRV", "_ldap._tcp.lab.local", "127.0.0.1"]
+      interval: 5s
+      retries: 30
+
+  srv01:
+    <<: *commun
+    build: srv01
+    hostname: srv01
+    networks:
+      lab: { ipv4_address: 10.30.1.5 }
+    volumes:
+      - srv01-config:/etc/samba
+      - srv01-etat:/var/lib/samba
+      - srv01-partages:/partages
+      - ./etapes:/lab:ro
+    depends_on:
+      dc01: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wbinfo", "--ping-dc"]
+      interval: 5s
+      retries: 30
+
+networks:
+  lab:
+    ipam:
+      config: [{ subnet: 10.30.1.0/24 }]
+
+volumes:
+  dc01-config:
+  dc01-annuaire:
+  srv01-config:
+  srv01-etat:
+  srv01-partages:

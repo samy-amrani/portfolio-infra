@@ -24,9 +24,9 @@ Les projets ci-dessous sont personnels, avec des données fictives. Les labs son
 | [Création de comptes AD depuis un CSV](powershell-creation-comptes-ad/) | Script PowerShell : comptes désactivés par défaut, mot de passe aléatoire, `-WhatIf`, rapport | 🧪 testé avec un AD simulé, à valider dans le lab AD |
 | [Schéma réseau d'une petite entreprise](schema-reseau/) | VLAN, SVI, ACL, Wi-Fi interne et invités, plan d'adressage | ✅ terminé |
 | [Fiches de procédure N2](procedures/) | Poste sans réseau, compte AD verrouillé, partage inaccessible | ✅ terminé |
-| [Tests automatiques](tests/) | À chaque modification, GitHub Actions teste les scripts sous Windows PowerShell 5.1 et PowerShell 7, compile le modèle Bicep et démarre le lab de supervision | ✅ terminé |
+| [Tests automatiques](tests/) | À chaque modification, GitHub Actions teste les scripts sous Windows PowerShell 5.1 et PowerShell 7, compile le modèle Bicep et démarre les labs de supervision et Active Directory | ✅ terminé |
 | [Lab de supervision](lab-supervision/) | Docker, Ansible, Prometheus et Grafana : deux serveurs Linux configurés automatiquement, alerte en cas de panne | 🧭 lab guidé, prise en main en cours |
-| [Lab Active Directory](lab-active-directory/) | Domaine de test, OU, groupes, partages, GPO | 📋 prévu, scripts prêts |
+| [Lab Active Directory](lab-active-directory/) | Domaine de test en local (Samba AD sous Docker) : OU, groupes, comptes, partage, GPO, pannes à diagnostiquer | 🧭 lab guidé, prise en main en cours |
 | [Exercices Azure AZ-104](az-104-labs/) | RBAC, réseau virtuel et NSG, stockage, PowerShell, Infrastructure as Code (Bicep) | 📋 prévu, scripts prêts |
 
 ## Parcours

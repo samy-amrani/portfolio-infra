@@ -1,0 +1,30 @@
+[
+  {
+    "keyname": "Software\\Policies\\Microsoft\\Windows\\Control Panel\\Desktop",
+    "valuename": "ScreenSaveActive",
+    "class": "USER",
+    "type": "REG_SZ",
+    "data": "1"
+  },
+  {
+    "keyname": "Software\\Policies\\Microsoft\\Windows\\Control Panel\\Desktop",
+    "valuename": "ScreenSaverIsSecure",
+    "class": "USER",
+    "type": "REG_SZ",
+    "data": "1"
+  },
+  {
+    "keyname": "Software\\Policies\\Microsoft\\Windows\\Control Panel\\Desktop",
+    "valuename": "ScreenSaveTimeOut",
+    "class": "USER",
+    "type": "REG_SZ",
+    "data": "600"
+  },
+  {
+    "keyname": "Software\\Policies\\Microsoft\\Windows\\Control Panel\\Desktop",
+    "valuename": "SCRNSAVE.EXE",
+    "class": "USER",
+    "type": "REG_SZ",
+    "data": "scrnsave.scr"
+  }
+]

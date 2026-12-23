@@ -85,3 +85,35 @@ jobs:
       - name: Journaux en cas d'échec
         if: failure()
         run: docker compose logs --tail 50
+
+  active-directory:
+    name: Lab Active Directory (${{ matrix.processeur }})
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { processeur: x64, machine: ubuntu-24.04 }
+          - { processeur: ARM, machine: ubuntu-24.04-arm }
+    defaults:
+      run:
+        working-directory: lab-active-directory/local
+    steps:
+      - uses: actions/checkout@v5
+      - name: Monter le domaine
+        run: ./monter.sh
+      - name: Contrôler le domaine
+        run: ./verifier.sh
+      - name: Provoquer deux pannes, elles doivent être détectées
+        run: |
+          for panne in 3 4; do
+            ./panne.sh $panne
+            if ./verifier.sh; then echo "Panne $panne non détectée"; exit 1; fi
+            ./panne.sh reparer
+          done
+      - name: Contrôler à nouveau après réparation
+        run: ./verifier.sh
+      - name: Journaux en cas d'échec
+        if: failure()
+        run: docker compose logs --tail 50

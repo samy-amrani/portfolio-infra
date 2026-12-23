@@ -1,9 +1,52 @@
 # Lab Active Directory
 
-Monter un petit domaine de test de A à Z, puis l'administrer comme en entreprise.
-**Exercice de formation**, sur deux machines virtuelles Azure personnelles, sans aucune donnée réelle.
+Un petit domaine de test, `lab.local`, administré comme en entreprise. **Exercice de formation**, données fictives.
 
-**État actuel :** les scripts sont écrits et leur syntaxe est vérifiée. Le lab n'a pas encore été monté.
+| Version | Où | Statut |
+|---------|----|--------|
+| [Locale](#version-locale) | Docker, sur un PC ou un Mac : contrôleur de domaine **Samba AD** et serveur membre | 🧭 lab guidé, prise en main en cours |
+| [Azure](#version-azure) | Deux machines virtuelles **Windows Server** | 📋 prévu, scripts prêts, jamais déployés |
+
+## Version locale
+
+```mermaid
+flowchart LR
+    subgraph Réseau du lab 10.30.1.0/24
+        SRV01[SRV01 · 10.30.1.5<br/>serveur membre, partage Compta]
+        DC01[DC01 · 10.30.1.4<br/>annuaire, Kerberos, DNS, GPO]
+        SRV01 -->|DNS, Kerberos, LDAP| DC01
+    end
+```
+
+Il faut Docker avec Compose. Aucun port n'est ouvert vers l'extérieur.
+
+```bash
+cd local
+./monter.sh          # domaine, OU, groupes, comptes, partage et GPO
+./verifier.sh        # 9 contrôles, du DNS au verrouillage de compte
+./panne.sh hasard    # provoque une panne à diagnostiquer
+./panne.sh reparer
+docker compose down  # ajouter -v pour effacer le domaine
+```
+
+| Étape | Ce qu'elle met en place |
+|-------|-------------------------|
+| [Démarrage](local/docker-compose.yml) | Domaine `lab.local`, SRV01 joint au domaine |
+| [1. Structure](local/etapes/1-structure.sh) | OU, groupes de sécurité, verrouillage après 3 mauvais mots de passe |
+| [2. Comptes](local/etapes/2-comptes.py) | Comptes créés depuis le [même CSV que le script PowerShell](../powershell-creation-comptes-ad/), désactivés par défaut |
+| [3. Partage](local/etapes/3-partage.sh) | Partage `Compta`, réservé au groupe `GRP-Comptabilite` |
+| [4. GPO](local/etapes/4-gpo.sh) | Verrouillage de la session après 10 minutes, liée à l'OU `Utilisateurs` |
+
+**Test automatique :** à chaque modification, GitHub Actions monte le domaine sur processeurs x64 et ARM, lance les contrôles, puis vérifie que deux pannes (DNS et GPO) sont bien détectées.
+
+**Limites :**
+- Samba AD reprend les protocoles d'Active Directory (LDAP, Kerberos, DNS, SMB, GPO), mais ce n'est pas Windows Server : les commandes sont celles de `samba-tool`, pas du module PowerShell.
+- SRV01 est sous Linux. La GPO est créée, liée et ciblée, mais son effet ne se voit que sur un poste Windows.
+- Un seul contrôleur de domaine et un mot de passe de démo : acceptable pour un lab, pas en production.
+
+## Version Azure
+
+Les scripts sont écrits et leur syntaxe est vérifiée. Cette version n'a pas encore été montée.
 
 | # | Étape | Où | Compétence | Statut |
 |---|-------|----|------------|--------|
@@ -15,7 +58,7 @@ Monter un petit domaine de test de A à Z, puis l'administrer comme en entrepris
 | 6 | Joindre SRV01 au domaine, se connecter avec un compte créé, vérifier avec `gpresult /r` | SRV01 | Vérification | 📋 prévu |
 | 7 | Déplacer le lien de la GPO sur la mauvaise OU, retrouver la panne, corriger | DC01 / SRV01 | Diagnostic | 📋 prévu |
 
-## Architecture
+### Architecture
 
 ```mermaid
 flowchart LR
@@ -41,7 +84,7 @@ lab.local
     └── GRP-Imprimante-RDC
 ```
 
-## Déroulé
+### Déroulé
 
 **Étape 1, dans [Cloud Shell](https://shell.azure.com)** (dépôt déjà cloné, voir les [exercices Azure](../az-104-labs/)) :
 
