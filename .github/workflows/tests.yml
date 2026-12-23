@@ -43,3 +43,45 @@ jobs:
           az bicep install
           az bicep lint --file az-104-labs/environnement.bicep
           az bicep build --file az-104-labs/environnement.bicep --stdout > /dev/null
+
+  supervision:
+    name: Lab de supervision
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: lab-supervision
+    steps:
+      - uses: actions/checkout@v5
+      - name: Démarrer le lab
+        run: |
+          ssh-keygen -q -t ed25519 -f cles/lab -N "" -C lab
+          docker compose up -d --build
+      - name: Vérifier la configuration de Prometheus
+        run: docker compose exec -T prometheus promtool check config /etc/prometheus/prometheus.yml
+      - name: Configurer les serveurs avec Ansible
+        run: docker compose run --rm --build -T ansible ansible-playbook playbook.yml
+      - name: Relancer Ansible, rien ne doit changer
+        run: |
+          docker compose run --rm -T ansible ansible-playbook playbook.yml | tee /tmp/relance.txt
+          test "$(grep -c 'changed=0 .*failed=0' /tmp/relance.txt)" -eq 2
+      - name: Vérifier que les deux serveurs sont surveillés
+        run: |
+          for i in $(seq 30); do
+            curl -s 'localhost:9090/api/v1/query?query=sum(up)' | grep -q '"2"\]' && exit 0
+            sleep 2
+          done
+          exit 1
+      - name: Éteindre srv2, l'alerte doit se déclencher
+        run: |
+          docker compose stop srv2
+          for i in $(seq 60); do
+            curl -s localhost:9090/api/v1/alerts | jq -e '.data.alerts[] | select(.labels.alertname == "ServeurInjoignable" and .state == "firing" and .labels.instance == "srv2:9100")' && exit 0
+            sleep 3
+          done
+          exit 1
+      - name: Vérifier que Grafana a chargé le tableau
+        run: curl -sf -u admin:admin localhost:3000/api/dashboards/uid/lab-serveurs | jq -r .dashboard.title
+      - name: Journaux en cas d'échec
+        if: failure()
+        run: docker compose logs --tail 50

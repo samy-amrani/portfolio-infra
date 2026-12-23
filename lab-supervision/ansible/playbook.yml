@@ -1,0 +1,53 @@
+---
+- name: Preparer les serveurs pour la supervision
+  hosts: serveurs
+
+  tasks:
+    - name: Installer l'agent de mesure (node exporter)
+      ansible.builtin.apt:
+        name: prometheus-node-exporter
+        state: present
+        install_recommends: false
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Configurer l'agent
+      ansible.builtin.template:
+        src: modeles/node-exporter.j2
+        dest: /etc/default/prometheus-node-exporter
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Redemarrer l'agent
+
+    - name: Demarrer l'agent
+      ansible.builtin.service:
+        name: prometheus-node-exporter
+        state: started
+        # Sans systemd, on reconnait le service a son processus
+        pattern: /usr/bin/prometheus-node-exporter
+
+    - name: Deposer le message d'accueil
+      ansible.builtin.template:
+        src: modeles/motd.j2
+        dest: /etc/motd
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Appliquer tout de suite un redemarrage en attente
+      ansible.builtin.meta: flush_handlers
+
+    - name: Verifier que l'agent repond
+      ansible.builtin.uri:
+        url: http://localhost:9100/metrics
+      register: reponse
+      until: reponse.status == 200
+      retries: 5
+      delay: 2
+
+  handlers:
+    - name: Redemarrer l'agent
+      ansible.builtin.service:
+        name: prometheus-node-exporter
+        state: restarted

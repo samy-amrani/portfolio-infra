@@ -1,0 +1,50 @@
+name: lab-supervision
+
+services:
+  # Deux petits serveurs Linux a administrer
+  srv1: &serveur
+    build: ./serveur
+    hostname: srv1
+    volumes:
+      - ./cles/lab.pub:/cle.pub:ro
+
+  srv2:
+    <<: *serveur
+    hostname: srv2
+
+  # Le poste d'administration : lance seulement a la demande
+  ansible:
+    build: ./ansible
+    profiles: ["outils"]
+    working_dir: /ansible
+    environment:
+      ANSIBLE_CONFIG: /ansible/ansible.cfg
+      PYTHONWARNINGS: ignore  # masque des avertissements sans effet sur le lab
+    volumes:
+      - ./ansible:/ansible:ro
+      - ./cles:/cles:ro
+
+  # Releve les mesures des serveurs et evalue les alertes
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+      - prometheus-donnees:/prometheus
+
+  # Affiche les mesures dans un tableau de bord
+  grafana:
+    image: grafana/grafana:13.4.1
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/tableaux:/tableaux:ro
+      - grafana-donnees:/var/lib/grafana
+    depends_on:
+      - prometheus
+
+volumes:
+  prometheus-donnees:
+  grafana-donnees:

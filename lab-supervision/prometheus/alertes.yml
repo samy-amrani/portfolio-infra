@@ -1,0 +1,18 @@
+groups:
+  - name: serveurs
+    rules:
+      - alert: ServeurInjoignable
+        expr: up{job="serveurs"} == 0
+        for: 30s
+        labels:
+          gravite: critique
+        annotations:
+          resume: "{{ $labels.instance }} ne repond plus depuis plus de 30 secondes"
+
+      - alert: DisquePresquePlein
+        expr: 100 * (1 - node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) > 90
+        for: 5m
+        labels:
+          gravite: attention
+        annotations:
+          resume: "Le disque de {{ $labels.instance }} est rempli a plus de 90 %"

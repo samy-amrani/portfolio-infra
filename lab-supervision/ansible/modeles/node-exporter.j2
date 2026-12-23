@@ -1,0 +1,3 @@
+# Configure par Ansible. Par defaut l'agent ignore le disque "overlay",
+# qui est justement celui des conteneurs : on le retire de la liste d'exclusion.
+ARGS='--collector.filesystem.fs-types-exclude=^(proc|sysfs|tmpfs|devpts|mqueue|cgroup2?)$'

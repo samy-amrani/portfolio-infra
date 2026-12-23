@@ -1,0 +1,4 @@
+# La cle privee ne doit jamais partir sur GitHub
+cles/*
+!cles/.gitkeep
+.DS_Store
