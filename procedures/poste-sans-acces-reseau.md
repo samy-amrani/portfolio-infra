@@ -1,4 +1,4 @@
-# Procédure N2 : poste Windows sans accès réseau
+# Procédure : poste Windows sans accès réseau
 
 **Objectif :** trouver pourquoi un poste n'a plus accès au réseau ou à internet, puis réparer ou escalader.
 **Niveau :** N2 · **Outils :** invite de commandes, prise en main à distance si possible.

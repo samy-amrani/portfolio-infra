@@ -1,4 +1,4 @@
-# Procédure N2 : partage réseau inaccessible
+# Procédure : partage réseau inaccessible
 
 **Objectif :** savoir vite si le problème vient du réseau, du lecteur ou des droits, et donner l'accès proprement.
 **Niveau :** N2 · **Outils :** PowerShell, Utilisateurs et ordinateurs AD.

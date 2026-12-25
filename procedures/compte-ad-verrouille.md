@@ -1,4 +1,4 @@
-# Procédure N2 : compte Active Directory verrouillé
+# Procédure : compte Active Directory verrouillé
 
 **Objectif :** redonner l'accès à l'utilisateur, puis trouver ce qui verrouille le compte s'il se rebloque.
 **Niveau :** N2 · **Outils :** Utilisateurs et ordinateurs AD, PowerShell (module ActiveDirectory).
