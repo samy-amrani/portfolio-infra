@@ -1,6 +1,6 @@
 # Fiches de procédure
 
-Procédures de support N2 rédigées dans le style de celles que j'écris pour mon équipe. Contenu générique : aucune information d'entreprise.
+Trois incidents courants en support N2, avec les vérifications à faire dans l'ordre et quand escalader. En poste, je rédige aussi les procédures de mon équipe ; celles-ci sont génériques, sans information d'entreprise.
 
 | Fiche | Sujet |
 |-------|-------|

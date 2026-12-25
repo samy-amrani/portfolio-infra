@@ -1,6 +1,6 @@
 # Lab de supervision : Docker, Ansible, Prometheus, Grafana
 
-**Statut : lab guidé, prise en main en cours.** Exercice de formation, en local, sans données réelles.
+Statut : lab guidé, à faire. Exercice de formation, en local, sans données réelles.
 
 Deux serveurs Linux sont configurés automatiquement avec Ansible, puis surveillés avec Prometheus et Grafana. Quand un serveur tombe, une alerte se déclenche.
 

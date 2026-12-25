@@ -1,11 +1,11 @@
 # Lab Active Directory
 
-Un petit domaine de test, `lab.local`, administré comme en entreprise. **Exercice de formation**, données fictives.
+Un domaine de test, `lab.local`, pour pratiquer les OU, les groupes, les partages et les GPO. Exercice de formation, données fictives.
 
 | Version | Où | Statut |
 |---------|----|--------|
-| [Locale](#version-locale) | Docker, sur un PC ou un Mac : contrôleur de domaine **Samba AD** et serveur membre | 🧭 lab guidé, prise en main en cours |
-| [Azure](#version-azure) | Deux machines virtuelles **Windows Server** | 📋 prévu, scripts prêts, jamais déployés |
+| [Locale](#version-locale) | Docker, sur un PC ou un Mac : contrôleur de domaine **Samba AD** et serveur membre | lab guidé, à faire |
+| [Azure](#version-azure) | Deux machines virtuelles **Windows Server** | à faire, scripts prêts, jamais déployés |
 
 ## Version locale
 
@@ -50,13 +50,13 @@ Les scripts sont écrits et leur syntaxe est vérifiée. Cette version n'a pas e
 
 | # | Étape | Où | Compétence | Statut |
 |---|-------|----|------------|--------|
-| 1 | [Créer DC01 et SRV01](1-Creer-VM.ps1), RDP limité à mon adresse IP | Cloud Shell | Réseau Azure | 📋 prévu |
-| 2 | [Promouvoir DC01](2-Installer-Domaine.ps1) en contrôleur du domaine `lab.local` (AD DS + DNS) | DC01 | Installation AD | 📋 prévu |
-| 3 | [OU, groupes de sécurité et DNS](3-Structure-Domaine.ps1) | DC01 | Organisation de l'annuaire | 📋 prévu |
-| 4 | Comptes avec [mon script CSV](../powershell-creation-comptes-ad/), d'abord en `-WhatIf` | DC01 | Automatisation | 📋 prévu |
-| 5 | [Partage Compta et GPO de verrouillage](4-Partage-Gpo.ps1), puis GPO du lecteur `S:` à la main | DC01 | Droits et stratégies de groupe | 📋 prévu |
-| 6 | Joindre SRV01 au domaine, se connecter avec un compte créé, vérifier avec `gpresult /r` | SRV01 | Vérification | 📋 prévu |
-| 7 | Déplacer le lien de la GPO sur la mauvaise OU, retrouver la panne, corriger | DC01 / SRV01 | Diagnostic | 📋 prévu |
+| 1 | [Créer DC01 et SRV01](1-Creer-VM.ps1), RDP limité à mon adresse IP | Cloud Shell | Réseau Azure | à faire |
+| 2 | [Promouvoir DC01](2-Installer-Domaine.ps1) en contrôleur du domaine `lab.local` (AD DS + DNS) | DC01 | Installation AD | à faire |
+| 3 | [OU, groupes de sécurité et DNS](3-Structure-Domaine.ps1) | DC01 | Organisation de l'annuaire | à faire |
+| 4 | Comptes avec [le script CSV](../powershell-creation-comptes-ad/), d'abord en `-WhatIf` | DC01 | Automatisation | à faire |
+| 5 | [Partage Compta et GPO de verrouillage](4-Partage-Gpo.ps1), puis GPO du lecteur `S:` à la main | DC01 | Droits et stratégies de groupe | à faire |
+| 6 | Joindre SRV01 au domaine, se connecter avec un compte créé, vérifier avec `gpresult /r` | SRV01 | Vérification | à faire |
+| 7 | Déplacer le lien de la GPO sur la mauvaise OU, retrouver la panne, corriger | DC01 / SRV01 | Diagnostic | à faire |
 
 ### Architecture
 

@@ -1,6 +1,6 @@
 # Procédure N2 : poste Windows sans accès réseau
 
-**Objectif :** trouver vite et avec méthode pourquoi un poste n'a plus accès au réseau interne ou à internet, puis le réparer ou escalader avec un ticket complet.
+**Objectif :** trouver pourquoi un poste n'a plus accès au réseau ou à internet, puis réparer ou escalader.
 **Niveau :** N2 · **Outils :** invite de commandes, prise en main à distance si possible.
 
 ## 1. Qualifier (2 min)
@@ -43,7 +43,7 @@ ipconfig /flushdns
 ## 6. Le reste
 - [ ] VPN : client à jour, bon profil, identifiants valides.
 - [ ] Proxy : paramètres du navigateur / `netsh winhttp show proxy`.
-- [ ] Réinitialiser la pile réseau (dernier recours, redémarrage nécessaire) : `netsh int ip reset` et `netsh winsock reset`.
+- [ ] Réinitialiser la pile réseau (dernier recours, redémarrage nécessaire) : `netsh int ip reset` et `netsh winsock reset`. La première commande peut effacer une configuration IP fixe : noter avant l'adresse, le masque, la passerelle et les DNS.
 
 ## 7. Clôturer ou escalader
 - **Résolu :** noter la cause et la solution dans le ticket.

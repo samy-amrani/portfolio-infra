@@ -23,6 +23,8 @@ Test-NetConnection srv-fichiers -Port 445
 ```powershell
 Get-ADPrincipalGroupMembership <identifiant> | Sort-Object Name | Select-Object Name
 ```
+Cette commande ne montre que les groupes directs, pas les groupes imbriqués. Pour tout voir : `whoami /groups` dans la session de l'utilisateur.
+
 - [ ] Trouver le groupe qui donne accès au dossier (documentation, ou onglet Sécurité du dossier).
 - [ ] L'utilisateur n'y est pas : **obtenir l'accord du responsable du dossier**, puis l'ajouter au groupe. Jamais de droit direct à une personne.
 - [ ] Faire **fermer puis rouvrir la session** : le nouveau groupe n'est pris en compte qu'à l'ouverture de session (`whoami /groups` pour vérifier).

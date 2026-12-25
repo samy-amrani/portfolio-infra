@@ -7,11 +7,11 @@ Exercices pratiques de ma préparation à la certification Microsoft Azure Admin
 
 | # | Exercice | Compétence | Le script prépare | Je fais à la main | Statut |
 |---|----------|------------|-------------------|-------------------|--------|
-| 1 | [Rôles Azure (RBAC)](Lab1-Rbac.ps1) | Identités et accès | Groupe de ressources, 2 utilisateurs, 1 groupe | Donner le rôle Lecteur au groupe, vérifier l'accès | 📋 prévu |
-| 2 | [Réseau virtuel, VM et NSG](Lab2-ReseauVm.ps1) | Réseau et calcul | Réseau, NSG fermé, VM Windows Server 2022 | Ouvrir RDP pour mon adresse IP seulement, tester, refermer | 📋 prévu |
-| 3 | [Stockage privé](Lab3-Stockage.ps1) | Protection des données | Compte privé, conteneur, fichier fictif | Accès temporaire (SAS), suppression, restauration | 📋 prévu |
-| 4 | [Automatisation PowerShell](Lab4-Automatisation.ps1) | Automatisation | Tout, avec un contrôle de sécurité à la fin | Relancer pour vérifier qu'il n'y a pas de doublon | 📋 prévu |
-| 5 | [Infrastructure as Code (Bicep)](environnement.bicep) | Déploiement déclaratif | Réseau, NSG et stockage décrits dans un fichier | Prévisualiser (`-WhatIf`), déployer, modifier, redéployer | 📋 prévu |
+| 1 | [Rôles Azure (RBAC)](Lab1-Rbac.ps1) | Identités et accès | Groupe de ressources, 2 utilisateurs, 1 groupe | Donner le rôle Lecteur au groupe, vérifier l'accès | à faire |
+| 2 | [Réseau virtuel, VM et NSG](Lab2-ReseauVm.ps1) | Réseau et calcul | Réseau, NSG fermé, VM Windows Server 2022 | Ouvrir RDP pour mon adresse IP seulement, tester, refermer | à faire |
+| 3 | [Stockage privé](Lab3-Stockage.ps1) | Protection des données | Compte privé, conteneur, fichier fictif | Accès temporaire (SAS), suppression, restauration | à faire |
+| 4 | [Automatisation PowerShell](Lab4-Automatisation.ps1) | Automatisation | Tout, avec un contrôle de sécurité à la fin | Relancer pour vérifier qu'il n'y a pas de doublon | à faire |
+| 5 | [Infrastructure as Code (Bicep)](environnement.bicep) | Déploiement déclaratif | Réseau, NSG et stockage décrits dans un fichier | Prévisualiser (`-WhatIf`), déployer, modifier, redéployer | à faire |
 
 Quand un exercice est fait, son compte rendu ([modèle](MODELE_COMPTE_RENDU.md)) est ajouté ici avec les captures.
 

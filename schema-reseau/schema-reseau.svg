@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <rect width="960" height="620" fill="#ffffff"/>
-  <text x="480" y="34" text-anchor="middle" font-size="20" font-weight="600" fill="#1f2937">Réseau type d'une petite entreprise (lab, adresses fictives)</text>
+  <text x="480" y="34" text-anchor="middle" font-size="20" font-weight="600" fill="#1f2937">Réseau type d'une petite entreprise (schéma de principe, adresses fictives)</text>
 
   <!-- liens -->
   <g stroke="#6b7280" stroke-width="2" fill="none">
